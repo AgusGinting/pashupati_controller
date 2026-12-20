@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_teleop/robots/robots.dart';
 import 'package:flutter_teleop/screens/drive/drive_controller.dart';
 import 'package:flutter_teleop/screens/drive/drive_screen.dart';
-import 'package:flutter_teleop/screens/drive/widgets/avoidance_banner.dart';
 import 'package:flutter_teleop/screens/drive/widgets/bottom_bar.dart';
 import 'package:flutter_teleop/screens/drive/widgets/status_bar.dart';
 import 'package:flutter_teleop/theme/theme.dart';
@@ -298,29 +297,5 @@ void main() {
       expect((fill, ink), (Palette.caution, Palette.onCaution));
     });
 
-    testWidgets('obstacle avoidance off: red, with Nyalakan that waits while it is asked', (
-      tester,
-    ) async {
-      final robot = SiteRobot();
-      robot.offer([...siteCommands, 'remote_avoidance']);
-      final c = await controllerFor(tester, robot);
-      robot.push({'mode': 'remote'});
-      await _show(tester, c, () => Center(child: AvoidanceBanner(c: c)));
-      final banner = tester.widget<StatusBanner>(find.byType(StatusBanner));
-      expect(banner.tone, BannerTone.danger);
-      expect(find.text('Nyalakan'), findsOneWidget);
-      expect(
-        tester.getSize(find.byKey(const ValueKey('avoidance-on'))).height,
-        greaterThanOrEqualTo(44),
-      );
-      final held = robot.hold('remote_avoidance');
-      await tester.tap(find.byKey(const ValueKey('avoidance-on')));
-      await tester.pump();
-      expect(robot.names, contains('remote_avoidance'));
-      final button = tester.widget<TextButton>(find.byKey(const ValueKey('avoidance-on')));
-      expect(button.onPressed, isNull);
-      held.complete(SiteRobot.ok('on'));
-      await tester.pump();
-    });
   });
 }

@@ -7,7 +7,6 @@ import '../../../theme/theme.dart';
 import '../../../widgets/segments.dart';
 import '../../../widgets/toast.dart';
 import '../drive_controller.dart';
-import 'avoidance_banner.dart';
 import 'dock_patrol_banner.dart';
 import 'docking_banner.dart';
 import 'estop_banner.dart';
@@ -20,7 +19,7 @@ import 'stop_banner.dart';
 /// The camera choice (when the camera is the big view), the recording or patrol state, path
 /// shift beside the route, a patrol from the dock (its phase while it runs, for a while how it
 /// ended), the docking, the e-stop or a STOP the robot has not confirmed (one banner at a time),
-/// obstacle avoidance off, what the protective field does (on a robot that sends its field view),
+/// what the protective field does (on a robot that sends its field view),
 /// why the robot does not move as asked, a missing controller and the last message.
 class Notices extends StatelessWidget {
   const Notices({super.key, required this.c, required this.mapMain, this.pathShift});
@@ -135,12 +134,6 @@ class Notices extends StatelessWidget {
             key: const ValueKey('estop'),
             padding: const EdgeInsets.only(bottom: 8),
             child: EstopBanner(c: c),
-          ),
-        if (s.settings.showWarnings && c.avoidanceOff)
-          Padding(
-            key: const ValueKey('avoidance-off'),
-            padding: const EdgeInsets.only(bottom: 8),
-            child: AvoidanceBanner(c: c),
           ),
         // what the protective field does, the map drawing why
         if (field != null)
