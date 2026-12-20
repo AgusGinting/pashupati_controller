@@ -33,6 +33,8 @@ const _known = <RobotAction>[
   RobotAction('stand_up', Icons.accessibility_new_rounded, 'Berdiri', 'Stand up'),
   RobotAction('sit_down', Icons.airline_seat_recline_normal_rounded, 'Duduk', 'Sit down'),
   RobotAction('lie_down', Icons.bed_rounded, 'Rebah', 'Lie down'),
+  // the L1W's sit_down by what it does (the SDK's 趴下, a crawl pose; l1w_driver alias)
+  RobotAction('crawl', Icons.pets_rounded, 'Merangkak', 'Crawl'),
   // the L1W (dock_support_node): waits until the robot stands still, then motor stop, so it
   // settles down instead of dropping; answers once it sits (1 to 9 s)
   RobotAction('dock_sit', Icons.event_seat_rounded, 'Duduk pelan', 'Sit gently', confirm: true),

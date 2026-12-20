@@ -28,7 +28,7 @@
         { "id": "realsense", "label": { "id": "RealSense", "en": "RealSense" }, "depth": true }
       ],
       "actions": {
-        "basic": ["stand_up", "sit_down", "balance_stand_mode", "move_mode"],
+        "basic": ["stand_up", "crawl", "balance_stand_mode", "move_mode"],
         "more": [
           { "group": "gait", "items": ["slow_speed", "normal_speed", "fast_speed"] },
           { "group": "posture", "items": ["dock_sit", "lock_mode", "lie_down", "recovery_stand"] },
