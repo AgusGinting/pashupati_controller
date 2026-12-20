@@ -33,6 +33,9 @@ const _known = <RobotAction>[
   RobotAction('stand_up', Icons.accessibility_new_rounded, 'Berdiri', 'Stand up'),
   RobotAction('sit_down', Icons.airline_seat_recline_normal_rounded, 'Duduk', 'Sit down'),
   RobotAction('lie_down', Icons.bed_rounded, 'Rebah', 'Lie down'),
+  // the L1W (dock_support_node): waits until the robot stands still, then motor stop, so it
+  // settles down instead of dropping; answers once it sits (1 to 9 s)
+  RobotAction('dock_sit', Icons.event_seat_rounded, 'Duduk pelan', 'Sit gently', confirm: true),
   RobotAction('recovery_stand', Icons.restart_alt_rounded, 'Bangkit', 'Recover'),
   RobotAction('balance_stand_mode', Icons.balance_rounded, 'Seimbang', 'Balance'),
   RobotAction('balance_stand', Icons.balance_rounded, 'Seimbang', 'Balance'),

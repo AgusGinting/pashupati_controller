@@ -31,7 +31,7 @@
         "basic": ["stand_up", "sit_down", "balance_stand_mode", "move_mode"],
         "more": [
           { "group": "gait", "items": ["slow_speed", "normal_speed", "fast_speed"] },
-          { "group": "posture", "items": ["lock_mode", "lie_down", "recovery_stand"] },
+          { "group": "posture", "items": ["dock_sit", "lock_mode", "lie_down", "recovery_stand"] },
           { "group": "system", "items": ["sdk_control_right", "emergency_stop"] },
           { "group": "charge", "items": ["charge", "exit_charge"] }
         ]
