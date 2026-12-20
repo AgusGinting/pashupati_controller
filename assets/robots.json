@@ -33,6 +33,7 @@
           { "group": "gait", "items": ["slow_speed", "normal_speed", "fast_speed"] },
           { "group": "posture", "items": ["dock_sit", "lock_mode", "lie_down", "recovery_stand"] },
           { "group": "system", "items": ["sdk_control_right", "emergency_stop"] },
+          { "group": "home", "items": ["go_home", "go_home_cancel"] },
           { "group": "charge", "items": ["charge", "exit_charge"] }
         ]
       }

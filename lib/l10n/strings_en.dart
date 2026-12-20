@@ -393,6 +393,7 @@ const stringsEn = <String, String>{
   'stop_dwell_value': 'Time at a stop point: {s} s',
   'patrol_hint': 'A patrol is under way: pause it to drive',
   'group_charge': 'Charging',
+  'group_home': 'Home',
   'gait_menu': 'Gait',
   'gait_menu_title': 'Choose a gait',
   'gait_locked': 'The robot runs its charging program: gaits are locked until it ends',

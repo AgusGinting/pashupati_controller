@@ -451,7 +451,14 @@ class DriveController extends ChangeNotifier {
 
   /// The robot actions that still go out while [dockLocked]: the motor stop and the robot's own
   /// dock, undock and charge commands. Every other one moves the robot or takes it over.
-  static const _whileDocked = {'emergency_stop', 'dock', 'undock', 'charge', 'exit_charge'};
+  static const _whileDocked = {
+    'emergency_stop',
+    'dock',
+    'undock',
+    'charge',
+    'exit_charge',
+    'go_home_cancel',
+  };
 
   /// Whether [action] waits now: the robot's own charging program has the robot, and [action]
   /// is not one of the few that still go out.
@@ -631,6 +638,11 @@ class DriveController extends ChangeNotifier {
         _sayDockLocked();
         return;
       }
+    }
+    // going home navigates: hand the robot to the navigation first, as a patrol start does
+    if (action.name == 'go_home' && client.state.remote) {
+      final handed = await run('set_mode', args: {'mode': 'auto'}, label: 'AUTO', quiet: true);
+      if (!handed.ok || !mounted) return;
     }
     final result = client.welcome?.has('robot_command') ?? false
         ? await run('robot_command', args: {'name': action.name}, label: label, busyAs: action.name)

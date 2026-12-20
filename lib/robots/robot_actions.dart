@@ -131,6 +131,9 @@ const _known = <RobotAction>[
     'Leave charger',
     confirm: true,
   ),
+  // the L1W (dock_support_node): walk home to the dock and dock there, or call it off
+  RobotAction('go_home', Icons.home_rounded, 'Pulang ke dock', 'Go home to dock', confirm: true),
+  RobotAction('go_home_cancel', Icons.cancel_rounded, 'Batal pulang', 'Cancel going home'),
   // the S10 driver (s10_ros2): its gaits, and onto the dock and off it (both leave navigation
   // mode, so they ask first and stay off the rail)
   RobotAction(
