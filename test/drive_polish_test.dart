@@ -296,6 +296,5 @@ void main() {
       final (fill, ink) = StatusBanner.colors(BannerTone.caution);
       expect((fill, ink), (Palette.caution, Palette.onCaution));
     });
-
   });
 }
